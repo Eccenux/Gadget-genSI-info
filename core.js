@@ -30,6 +30,8 @@ class GenSiNotice {
 
 		return notice;
 	}
+
+	// VE
 	addVe() {
 		let notice = this.prepare();
 		if (notice) {
@@ -39,8 +41,22 @@ class GenSiNotice {
 	removeVe() {
 		$('#gensi-notice').remove();
 	}
+
+	// action=edit
 	addSource() {
 		this.addVe(); // przynajmniej chwilowo identyczne
+	}
+
+	// DiscussionTools
+	addDt() {
+		let $widget = $('.ext-discussiontools-ui-replyWidget .ext-discussiontools-ui-replyWidget-actionsWrapper');
+		if (!$widget.length) {
+			return;
+		}
+		let notice = this.prepare();
+		if (notice) {
+			$widget.append(notice.$element);
+		}
 	}	
 }
 
@@ -64,5 +80,13 @@ if (
 		genSiNotice.addSource();
 	});
 }
+
+// Dyskusje via DiscussionTools
+mw.hook('ve.newTarget').add(function (target) {
+	console.debug('[genSiNotice] newTarget:', target.constructor.static.name);
+	if (target.constructor.static.name === 'discussionTools') {
+		setTimeout(()=>genSiNotice.addDt(), 1000); // hack, ale chwilowo nie mam pamiętam jak się czeka na koniec DT...
+	}
+});
 
 // </nowiki>
