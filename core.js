@@ -14,9 +14,14 @@ class GenSiNotice {
 		}
 
 		let $message = $('<div>').append(
-			$('<strong>').text('Zasady używania genSI w pigułce:'),
+			$('<strong>').text('Zasady używania sztucznej inteligencji w pigułce:'),
 			$('<br>'),
-			'Zabronione jest wykorzystywanie SI do tworzenia i merytorycznego przeredagowywania tekstów oraz generowania wypowiedzi w dyskusjach jako własnych stanowisk. Ponosisz pełną odpowiedzialność za publikowane treści. Naruszenie zasad może skutkować wycofaniem edycji, usunięciem artykułu lub sankcjami wobec użytkownika.',
+			`Zabronione jest wykorzystywanie generatywnej sztucznej inteligencji (genSI)
+			do tworzenia i merytorycznego przeredagowywania tekstów
+			oraz generowania wypowiedzi w dyskusjach jako własnych stanowisk.
+			Ponosisz pełną odpowiedzialność za publikowane treści.
+			Naruszenie tych zasad może skutkować wycofaniem edycji,
+			usunięciem artykułu lub nałożeniem sankcji na osobę nadużywającą genSI.`,
 			$('<br>'),
 			'Więcej: ',
 			$('<a>').attr('href', mw.util.getUrl('WP:GenSI')).text('WP:GenSI')
